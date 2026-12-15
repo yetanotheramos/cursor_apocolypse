@@ -6,6 +6,8 @@ const gameOverMessage = document.querySelector(".game-over");
 const gameOverText = document.querySelector(".game-over-message");
 const gameOverPersonalBest = document.querySelector(".game-over-personal-best");
 const restartButton = document.querySelector(".restart-button");
+const healthDisplay = document.querySelector(".health-display");
+const healthHearts = [...document.querySelectorAll(".health-heart")];
 const cubes = [];
 
 const personalBestStorageKey = "cursor-survival-personal-best";
@@ -16,6 +18,8 @@ const spawnIntervalDecreasePerSecond = 30;
 const startingCubeSpeed = 150;
 const maximumCubeSpeed = 360;
 const cubeSpeedIncreasePerSecond = 8;
+const maximumHealth = 3;
+const invulnerabilityDurationMs = 500;
 
 let pointerX = window.innerWidth / 2;
 let pointerY = window.innerHeight / 2;
@@ -23,6 +27,8 @@ let isRunning = false;
 let previousFrameTime = 0;
 let elapsedTime = 0;
 let nextSpawnTime = 0;
+let health = maximumHealth;
+let invulnerableUntil = 0;
 let personalBest = loadPersonalBest();
 
 window.addEventListener("pointermove", (event) => {
@@ -157,6 +163,15 @@ function updatePersonalBestDisplay() {
   gameOverPersonalBest.textContent = bestTimeText;
 }
 
+function updateHealthDisplay() {
+  healthHearts.forEach((heart, index) => {
+    const isFull = index < health;
+    heart.textContent = isFull ? "♥" : "♡";
+    heart.classList.toggle("health-heart--empty", !isFull);
+  });
+  healthDisplay.setAttribute("aria-label", `Health: ${health} of ${maximumHealth}`);
+}
+
 function endGame() {
   if (!isRunning) {
     return;
@@ -184,6 +199,10 @@ function animateCubes(frameTime) {
   previousFrameTime = frameTime;
   elapsedTime += deltaTime;
   timerElement.textContent = formatTime(elapsedTime);
+  healthDisplay.classList.toggle(
+    "health-display--invulnerable",
+    frameTime < invulnerableUntil,
+  );
 
   if (elapsedTime >= nextSpawnTime) {
     spawnCube();
@@ -212,8 +231,21 @@ function animateCubes(frameTime) {
       pointerY <= cube.y + cubeSize;
 
     if (cursorTouchesCube) {
-      endGame();
-      return;
+      dissolveCube(cube);
+      cubes.splice(index, 1);
+
+      if (frameTime >= invulnerableUntil) {
+        health = Math.max(0, health - 1);
+        invulnerableUntil = frameTime + invulnerabilityDurationMs;
+        updateHealthDisplay();
+
+        if (health === 0) {
+          endGame();
+          return;
+        }
+      }
+
+      continue;
     }
 
     const cubeLeftScreen =
@@ -242,12 +274,16 @@ function startGame() {
   }
   cubes.length = 0;
   elapsedTime = 0;
+  health = maximumHealth;
+  invulnerableUntil = 0;
   nextSpawnTime = startingSpawnIntervalMs / 1000;
   previousFrameTime = 0;
   timerElement.textContent = formatTime(elapsedTime);
   timerElement.hidden = false;
   startPersonalBest.hidden = true;
   gameOverMessage.hidden = true;
+  healthDisplay.classList.remove("health-display--invulnerable");
+  updateHealthDisplay();
   isRunning = true;
   startButton.hidden = true;
   spawnCube();
@@ -258,3 +294,4 @@ startButton.addEventListener("click", startGame);
 restartButton.addEventListener("click", startGame);
 gameArea.addEventListener("pointerleave", endGame);
 updatePersonalBestDisplay();
+updateHealthDisplay();
