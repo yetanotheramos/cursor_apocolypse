@@ -169,7 +169,6 @@ function updateHealthDisplay() {
     heart.textContent = isFull ? "♥" : "♡";
     heart.classList.toggle("health-heart--empty", !isFull);
   });
-  healthDisplay.setAttribute("aria-label", `Health: ${health} of ${maximumHealth}`);
 }
 
 function endGame() {
@@ -199,10 +198,6 @@ function animateCubes(frameTime) {
   previousFrameTime = frameTime;
   elapsedTime += deltaTime;
   timerElement.textContent = formatTime(elapsedTime);
-  healthDisplay.classList.toggle(
-    "health-display--invulnerable",
-    frameTime < invulnerableUntil,
-  );
 
   if (elapsedTime >= nextSpawnTime) {
     spawnCube();
@@ -282,7 +277,6 @@ function startGame() {
   timerElement.hidden = false;
   startPersonalBest.hidden = true;
   gameOverMessage.hidden = true;
-  healthDisplay.classList.remove("health-display--invulnerable");
   updateHealthDisplay();
   isRunning = true;
   startButton.hidden = true;

@@ -119,16 +119,6 @@ body {
   text-shadow: none;
 }
 
-.health-display--invulnerable .health-heart {
-  animation: heart-flash 120ms steps(2, end) infinite;
-}
-
-@keyframes heart-flash {
-  to {
-    opacity: 0.35;
-  }
-}
-
 .personal-best {
   margin: 0;
   font-variant-numeric: tabular-nums;
