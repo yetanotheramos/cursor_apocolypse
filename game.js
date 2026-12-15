@@ -6,7 +6,6 @@ const gameOverMessage = document.querySelector(".game-over");
 const gameOverText = document.querySelector(".game-over-message");
 const gameOverPersonalBest = document.querySelector(".game-over-personal-best");
 const restartButton = document.querySelector(".restart-button");
-const healthDisplay = document.querySelector(".health-display");
 const healthHearts = [...document.querySelectorAll(".health-heart")];
 const cubes = [];
 
