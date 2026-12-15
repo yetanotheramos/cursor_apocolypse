@@ -109,13 +109,17 @@ body {
   pointer-events: none;
 }
 
+.health-display[hidden] {
+  display: none;
+}
+
 .health-heart {
   color: #ff3b4f;
   text-shadow: 0 0 10px rgb(255 59 79 / 35%);
 }
 
 .health-heart--empty {
-  color: #555;
+  color: #fff;
   text-shadow: none;
 }
 

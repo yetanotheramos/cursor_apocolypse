@@ -6,6 +6,7 @@ const gameOverMessage = document.querySelector(".game-over");
 const gameOverText = document.querySelector(".game-over-message");
 const gameOverPersonalBest = document.querySelector(".game-over-personal-best");
 const restartButton = document.querySelector(".restart-button");
+const healthDisplay = document.querySelector(".health-display");
 const healthHearts = [...document.querySelectorAll(".health-heart")];
 const cubes = [];
 
@@ -18,7 +19,7 @@ const startingCubeSpeed = 150;
 const maximumCubeSpeed = 360;
 const cubeSpeedIncreasePerSecond = 8;
 const maximumHealth = 3;
-const invulnerabilityDurationMs = 500;
+const invulnerabilityDurationMs = 501;
 
 let pointerX = window.innerWidth / 2;
 let pointerY = window.innerHeight / 2;
@@ -276,6 +277,7 @@ function startGame() {
   timerElement.hidden = false;
   startPersonalBest.hidden = true;
   gameOverMessage.hidden = true;
+  healthDisplay.hidden = false;
   updateHealthDisplay();
   isRunning = true;
   startButton.hidden = true;
