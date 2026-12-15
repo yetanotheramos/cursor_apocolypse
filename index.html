@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <title>Cursor APOCOLYPSE</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-area" aria-label="Cursor APOCOLYPSE game area">
+      <h1 class="game-title">Cursor APOCOLYPSE</h1>
+      <button class="start-button" type="button">Start Game</button>
+      <p class="personal-best start-personal-best">Personal best: 0:00.0</p>
+      <p class="timer" aria-label="Survival time" hidden>00:00.0</p>
+      <section class="game-over" aria-labelledby="game-over-title" hidden>
+        <h2 id="game-over-title">Game over</h2>
+        <p class="game-over-message"></p>
+        <p class="personal-best game-over-personal-best"></p>
+        <button class="restart-button" type="button">Play Again</button>
+      </section>
+    </main>
+    <script src="game.js" defer></script>
+  </body>
+</html>

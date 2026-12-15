@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+.game-area {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.game-title {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 1;
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.start-button,
+.restart-button {
+  min-width: 168px;
+  padding: 16px 28px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.start-button:hover,
+.restart-button:hover {
+  background: #000;
+  color: #fff;
+}
+
+.start-button:focus-visible,
+.restart-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.cube {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: #c3feca;
+  pointer-events: none;
+}
+
+.cube--dissolving {
+  animation: cube-dissolve 320ms ease-out forwards;
+}
+
+@keyframes cube-dissolve {
+  to {
+    opacity: 0;
+    clip-path: inset(50%);
+    filter: blur(5px);
+  }
+}
+
+.timer {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  z-index: 1;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.personal-best {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.start-personal-best {
+  position: absolute;
+  top: calc(50% + 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.game-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 16px 24px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #fff;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+.game-over[hidden] {
+  display: none;
+}
+
+.game-over h2,
+.game-over-message,
+.game-over-personal-best {
+  margin: 0;
+}
+
+.game-over h2 {
+  font-size: 1.25rem;
+}
